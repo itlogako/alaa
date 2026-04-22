@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glowing Flowers Scene</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle, #0c0f1a 0%, #000 100%);
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .grass {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 200px;
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 1;
+    }
+
+    .blade {
+      width: 3px;
+      height: 100px;
+      background: linear-gradient(to top, #0a0, #0f5);
+      margin: 0 4px;
+      border-radius: 10px;
+      transform-origin: bottom;
+      animation: sway 3s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(5deg);
+      }
+    }
+
+    .flower {
+      position: absolute;
+      bottom: 100px;
+      width: 100px;
+      height: 200px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .stem {
+      width: 6px;
+      height: 100px;
+      background: #4cfac9;
+      margin: auto;
+      box-shadow: 0 0 10px #4cfac9;
+    }
+
+    .leaves {
+      position: absolute;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      width: 60px;
+      justify-content: center;
+    }
+
+    .leaf {
+      width: 20px;
+      height: 30px;
+      background: #2ed1a5;
+      border-radius: 50% 50% 0 0;
+      transform: rotate(45deg);
+      box-shadow: 0 0 5px #2ed1a5;
+    }
+
+    .flower-head {
+      position: absolute;
+      bottom: 200px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .petal {
+      width: 30px;
+      height: 30px;
+      background: #c2ffff;
+      position: absolute;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #c2ffff;
+    }
+
+    .petal1 { top: 0; left: 15px; }
+    .petal2 { top: 15px; left: 0; }
+    .petal3 { top: 15px; left: 30px; }
+
+    .center {
+      width: 20px;
+      height: 10px;
+      background: yellow;
+      border-radius: 50%;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      box-shadow: 0 0 10px yellow;
+    }
+
+    .firefly {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #00f7ff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #00f7ff;
+      animation: float 8s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0.5;
+      }
+      50% {
+        transform: translateY(-100px) translateX(30px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0.5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="flower">
+      <div class="stem"></div>
+      <div class="leaves">
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+      </div>
+      <div class="flower-head">
+        <div class="petal petal1"></div>
+        <div class="petal petal2"></div>
+        <div class="petal petal3"></div>
+        <div class="center"></div>
+      </div>
+    </div>
+    <div class="grass" id="grass"></div>
+  </div>
+
+  <script>
+    // Generate animated grass blades
+    const grass = document.getElementById('grass');
+    for (let i = 0; i < 60; i++) {
+      const blade = document.createElement('div');
+      blade.className = 'blade';
+      blade.style.height = 60 + Math.random() * 60 + 'px';
+      blade.style.animationDelay = (Math.random() * 3) + 's';
+      grass.appendChild(blade);
+    }
+
+    // Generate floating fireflies
+    const scene = document.querySelector('.scene');
+    for (let i = 0; i < 30; i++) {
+      const firefly = document.createElement('div');
+      firefly.className = 'firefly';
+      firefly.style.top = Math.random() * window.innerHeight + 'px';
+      firefly.style.left = Math.random() * window.innerWidth + 'px';
+      firefly.style.animationDuration = (5 + Math.random() * 5) + 's';
+      firefly.style.opacity = Math.random();
+      scene.appendChild(firefly);
+    }
+  </script>
+</body>
+</html>
